@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & secrets
+.env
+
+# Database & backups
+*.db
+*.sqlite
+*.sqlite3
+instance/
+backups/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
