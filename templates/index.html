@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Home | User Registration System{% endblock %}
+
+{% block content %}
+<section class="card hero-card">
+    <h1>User Registration System</h1>
+    <p class="subtitle">
+        A web-based account registration, authentication, profile, and role-restricted
+        administration prototype built with Python Flask and SQLite.
+    </p>
+    <div class="hero-actions">
+        <a href="{{ url_for('registration.register') }}" class="btn btn-primary">Create Account</a>
+        <a href="{{ url_for('authentication.login') }}" class="btn btn-secondary">Log In</a>
+    </div>
+</section>
+{% endblock %}

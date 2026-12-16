@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Log In | User Registration System{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <h1>Log In</h1>
+    <p class="subtitle">Sign in with your registered email address and password.</p>
+
+    <form id="login-form" action="{{ url_for('authentication.login') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="Enter email address"
+                value="{{ email }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    placeholder="Enter password"
+                >
+                <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">Show</button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">LOG IN</button>
+    </form>
+
+    <p class="form-footer">
+        Need an account? <a href="{{ url_for('registration.register') }}">Register here</a>
+    </p>
+</section>
+{% endblock %}

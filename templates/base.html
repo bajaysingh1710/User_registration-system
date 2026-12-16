@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}User Registration System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand">User Registration System</a>
+            <nav class="nav-links" aria-label="Main Navigation">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('profile.view_profile') }}">Profile</a>
+                    {% if session.get('role') == 'admin' %}
+                        <a href="{{ url_for('administrator.dashboard') }}">Admin</a>
+                    {% endif %}
+                    <form action="{{ url_for('authentication.logout') }}" method="POST" class="inline-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn-link">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('registration.register') }}">Register</a>
+                    <a href="{{ url_for('authentication.login') }}">Log in</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list" role="status" aria-live="polite">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>User Registration System &mdash; Software Engineering Academic Prototype</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
