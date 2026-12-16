@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Administrator | User Registration System{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Administrator Account Management</h1>
+    <p class="subtitle">Restricted view of registered accounts and recorded administrative actions.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Manage Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user['user_id'] }}</td>
+                    <td>{{ user['full_name'] }}</td>
+                    <td>{{ user['email'] }}</td>
+                    <td>{{ user['phone'] or '-' }}</td>
+                    <td>{{ user['role'] }}</td>
+                    <td><span class="badge badge-{{ user['status'] }}">{{ user['status'] }}</span></td>
+                    <td>
+                        <form action="{{ url_for('administrator.update_account_status', target_user_id=user['user_id']) }}" method="POST" class="inline-form status-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <select name="status" aria-label="Status for {{ user['email'] }}">
+                                <option value="active" {% if user['status'] == 'active' %}selected{% endif %}>active</option>
+                                <option value="deactivated" {% if user['status'] == 'deactivated' %}selected{% endif %}>deactivated</option>
+                                <option value="locked" {% if user['status'] == 'locked' %}selected{% endif %}>locked</option>
+                                <option value="deleted" {% if user['status'] == 'deleted' %}selected{% endif %}>deleted</option>
+                            </select>
+                            <button type="submit" class="btn btn-small">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Recent Audit Log</h2>
+    {% if audit_logs %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Administrator</th>
+                    <th>Target Account</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in audit_logs %}
+                <tr>
+                    <td>{{ entry['created_at'] }}</td>
+                    <td>{{ entry['actor_email'] or 'System' }}</td>
+                    <td>{{ entry['target_email'] or '-' }}</td>
+                    <td>{{ entry['action'] }}</td>
+                    <td>{{ entry['details'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="subtitle">No administrative actions recorded yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

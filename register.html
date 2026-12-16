@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Register | User Registration System{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <h1>USER REGISTRATION FORM</h1>
+    <p class="subtitle">Create a new user account. Required fields are marked with *.</p>
+
+    <form id="register-form" action="{{ url_for('registration.register') }}" method="POST" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                maxlength="100"
+                required
+                placeholder="Enter full name"
+                value="{{ form_data.full_name }}"
+            >
+            {% if errors.get('full_name') %}
+                <p class="field-error">{{ errors.get('full_name') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="254"
+                required
+                placeholder="Enter email address"
+                value="{{ form_data.email }}"
+            >
+            {% if errors.get('email') %}
+                <p class="field-error">{{ errors.get('email') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number (Optional)</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                maxlength="20"
+                placeholder="Enter phone number"
+                value="{{ form_data.phone }}"
+            >
+            {% if errors.get('phone') %}
+                <p class="field-error">{{ errors.get('phone') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    maxlength="128"
+                    required
+                    placeholder="Enter password"
+                >
+                <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">Show</button>
+            </div>
+            <p class="field-hint">{{ password_policy }}</p>
+            {% if errors.get('password') %}
+                <p class="field-error">{{ errors.get('password') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password *</label>
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    minlength="8"
+                    maxlength="128"
+                    required
+                    placeholder="Repeat password"
+                >
+                <button type="button" class="toggle-password" data-target="confirm_password" aria-label="Toggle confirm password visibility">Show</button>
+            </div>
+            {% if errors.get('confirm_password') %}
+                <p class="field-error">{{ errors.get('confirm_password') }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" id="register-submit" class="btn btn-primary btn-full">CREATE ACCOUNT</button>
+    </form>
+
+    <p class="form-footer">
+        Already registered? <a href="{{ url_for('authentication.login') }}">Log in</a>
+    </p>
+</section>
+{% endblock %}

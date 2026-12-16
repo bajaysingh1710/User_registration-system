@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My Profile | User Registration System{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <h1>My Profile</h1>
+    <p class="subtitle">View your account details and update permitted profile fields.</p>
+
+    {% if account %}
+    <dl class="profile-summary">
+        <div>
+            <dt>Email Address</dt>
+            <dd>{{ account['email'] }}</dd>
+        </div>
+        <div>
+            <dt>Account Status</dt>
+            <dd><span class="badge badge-{{ account['status'] }}">{{ account['status'] }}</span></dd>
+        </div>
+        <div>
+            <dt>Role</dt>
+            <dd>{{ account['role'] }}</dd>
+        </div>
+        <div>
+            <dt>Created At</dt>
+            <dd>{{ account['created_at'] }}</dd>
+        </div>
+    </dl>
+
+    <form action="{{ url_for('profile.view_profile') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                maxlength="100"
+                required
+                value="{{ account['full_name'] }}"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                maxlength="20"
+                value="{{ account['phone'] or '' }}"
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">SAVE PROFILE</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}
